@@ -1,10 +1,10 @@
 === Wordloom AI – AI Writing Tools ===
 Contributors: parasuc
-Tags: ai, ai writer, alt text, seo, translate
+Tags: ai, ai writer, alt text, seo, mcp
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,17 @@ It is built for bloggers, small businesses and agencies who want to keep old pos
 * **Translate article** — translates a post into nine languages while keeping tone, headings and proper names.
 * **Image alt text** — AI looks at your images and writes short, specific alt text for accessibility and image SEO. Use the **Generate alt text** button in the media library, or fix up to 10 images at a time from the *Images missing alt text* list. Decorative images are left empty, as accessibility guidelines recommend. Up to 10 images count as one AI action.
 * **10 free AI actions every month** for each site, without an account or a license key.
+
+**Works with AI agents (MCP)**
+
+Wordloom AI registers its tools with the WordPress Abilities API (WordPress 6.9 or newer), so AI agents can use them for you: Elementor's Angie, the WordPress AI plugin, and Claude, ChatGPT or any other MCP client connected through the official MCP Adapter plugin. Ask your agent to "add alt text to every image that is missing it" or "write SEO titles for my last ten posts" and it calls Wordloom AI. Available abilities:
+
+* `wordloom/find-images-missing-alt` and `wordloom/generate-alt-text`
+* `wordloom/seo-meta` — can save straight into Yoast SEO, Rank Math or SEOPress
+* `wordloom/write-excerpt`, `wordloom/refresh-post` and `wordloom/translate-post` (saves translations as new drafts)
+* `wordloom/get-allowance` — how many AI actions are left
+
+Every ability checks the user's WordPress permissions, and nothing is saved unless the agent asks for it. Agent requests use the same allowance as the buttons.
 
 The free plan is fully functional within its monthly allowance. No feature is time-limited or disabled after a trial.
 
@@ -66,6 +77,10 @@ No. The text, and for alt text a downscaled copy of the image, is sent to the AI
 
 Up to 10 images in one request count as one AI action, so the free plan covers up to 100 images a month.
 
+= Can AI agents like Angie, Claude or ChatGPT use Wordloom AI? =
+
+Yes, on WordPress 6.9 or newer. Wordloom AI registers its tools with the WordPress Abilities API. Angie discovers them automatically. For Claude, ChatGPT and other MCP clients, install the official MCP Adapter plugin and connect the client to your site with an application password. The agent can only do what the connected WordPress user is allowed to do.
+
 = Does it work with any theme? =
 
 Yes. The tools live in the block editor and work with any block theme on WordPress 6.6 or newer.
@@ -85,6 +100,9 @@ Yes. Each site gets its own free monthly allowance.
 
 == Changelog ==
 
+= 1.2.0 =
+* New: AI agent support. Seven abilities for the WordPress Abilities API, usable by Angie, the WordPress AI plugin and MCP clients through the MCP Adapter: find images missing alt text, generate alt text, SEO title and description (saves to Yoast SEO, Rank Math or SEOPress), excerpt, refresh, translate to a new draft, and allowance check.
+
 = 1.1.0 =
 * New: AI image alt text. A Generate alt text button in the media library and an Images missing alt text list on the AI Tools screen, up to 10 images per action.
 * Decorative images can be left with an empty alt text and are no longer listed as missing.
@@ -97,6 +115,9 @@ Yes. Each site gets its own free monthly allowance.
 * First release: refresh, excerpt, SEO title, translation, and 10 free AI actions per site per month.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Lets AI agents such as Angie, Claude and ChatGPT (via MCP) use Wordloom AI.
 
 = 1.1.0 =
 Adds AI image alt text for accessibility and image SEO.

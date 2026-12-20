@@ -367,44 +367,16 @@ class Wordloom_AI_Tools_Alt {
 			);
 		}
 
-		/**
-		 * Filter the authentication sent to the AI API. Wordloom AI Pro adds its license key here.
-		 *
-		 * @param array $auth Default: the site URL for the free allowance.
-		 */
-		$auth = (array) apply_filters( 'wordloom_ai_tools_auth', array( 'site' => home_url() ) );
-
-		$response = wp_remote_post(
-			WORDLOOM_AI_TOOLS_ENDPOINT,
+		$result = Wordloom_AI_Tools_API::request(
 			array(
-				'timeout' => 90,
-				'headers' => array( 'Content-Type' => 'application/json' ),
-				'body'    => wp_json_encode(
-					array_merge(
-						$auth,
-						array(
-							'task'     => 'alt',
-							'language' => $this->language(),
-							'images'   => $images,
-						)
-					)
-				),
+				'task'     => 'alt',
+				'language' => $this->language(),
+				'images'   => $images,
 			)
 		);
 
-		if ( is_wp_error( $response ) ) {
-			return array(
-				'status' => 502,
-				'body'   => array( 'error' => __( 'Could not reach the Wordloom AI service. Please try again.', 'wordloom-ai-tools' ) ),
-			);
-		}
-
-		$status = (int) wp_remote_retrieve_response_code( $response );
-		$body   = json_decode( wp_remote_retrieve_body( $response ), true );
-
-		if ( ! is_array( $body ) ) {
-			$body = array( 'error' => __( 'The AI service returned an unexpected response.', 'wordloom-ai-tools' ) );
-		}
+		$status = $result['status'];
+		$body   = $result['body'];
 
 		if ( $errors ) {
 			$body['errors'] = $errors;
