@@ -1,18 +1,18 @@
 === Wordloom AI – AI Writing Tools ===
 Contributors: parasuc
-Tags: ai, ai writer, ai content, seo, translate
+Tags: ai, ai writer, alt text, seo, translate
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-AI writer for WordPress: refresh old posts, write excerpts, SEO titles and meta descriptions, and translate posts right in the block editor.
+AI writer for WordPress: refresh old posts, write excerpts, SEO titles and image alt text, and translate posts right in the block editor.
 
 == Description ==
 
-Wordloom AI is a lightweight AI writing assistant for WordPress. It adds a small, focused AI panel to the block editor and a single AI Tools screen in the dashboard, so you can improve AI content, SEO titles and translations without copying text into a separate chatbot.
+Wordloom AI is a lightweight AI writing assistant for WordPress. It adds a small, focused AI panel to the block editor and a single AI Tools screen in the dashboard, so you can improve AI content, SEO titles, image alt text and translations without copying text into a separate chatbot.
 
 It is built for bloggers, small businesses and agencies who want to keep old posts fresh, publish better SEO copy and reach readers in other languages.
 
@@ -22,22 +22,23 @@ It is built for bloggers, small businesses and agencies who want to keep old pos
 * **Write excerpt** — writes the excerpt field in the author's voice.
 * **SEO title** — returns a title under 60 characters and a meta description under 155 characters.
 * **Translate article** — translates a post into nine languages while keeping tone, headings and proper names.
+* **Image alt text** — AI looks at your images and writes short, specific alt text for accessibility and image SEO. Use the **Generate alt text** button in the media library, or fix up to 10 images at a time from the *Images missing alt text* list. Decorative images are left empty, as accessibility guidelines recommend. Up to 10 images count as one AI action.
 * **10 free AI actions every month** for each site, without an account or a license key.
 
 The free plan is fully functional within its monthly allowance. No feature is time-limited or disabled after a trial.
 
-**Wordloom AI Pro** (optional, separate plugin) adds a larger monthly allowance, credit packs, new-article writing with AI-generated images, bulk refresh and a layout library. The free plugin never requires it.
+**Wordloom AI Pro** (optional, separate plugin) adds a larger monthly allowance, credit packs, new-article writing with AI-generated images, bulk refresh, whole-library alt text, automatic alt text on upload and a layout library. The free plugin never requires it.
 
 == External service ==
 
 This plugin sends requests to the Wordloom AI API at `https://wordloom.xingke888.com/api/ai`, operated by the plugin author.
 
-* **What is sent:** the post text you choose to process, the requested task, the target language (for translation), and your site URL (used only to count the free monthly allowance).
+* **What is sent:** the post text you choose to process, the requested task, the target language (for translation), and your site URL (used only to count the free monthly allowance). For alt text, a downscaled copy of each selected image (at most 512 pixels) and the title of the post or product it belongs to.
 * **What is received:** the AI-generated text returned to your editor.
-* **What is stored:** per-site monthly counters and per-network daily counters. Post text is processed for the request and is not stored by the service.
+* **What is stored:** per-site monthly counters and per-network daily counters. Post text and images are processed for the request and are not stored by the service.
 * **When:** only when you press one of the AI buttons.
 
-The service requires an internet connection. By using the AI buttons you agree to send the selected post text to this service. See the privacy policy at https://wordloom.xingke888.com/privacy.html.
+The service requires an internet connection. By using the AI buttons you agree to send the selected post text or images to this service. See the privacy policy at https://wordloom.xingke888.com/privacy.html.
 
 == Installation ==
 
@@ -59,7 +60,11 @@ The AI buttons stop until the next calendar month. You can upgrade to Wordloom A
 
 = Is my post content stored? =
 
-No. The text is sent to the AI service for the request and is not stored after the response. Usage counters contain no post content.
+No. The text, and for alt text a downscaled copy of the image, is sent to the AI service for the request and is not stored after the response. Usage counters contain no post content.
+
+= How does alt text count against the allowance? =
+
+Up to 10 images in one request count as one AI action, so the free plan covers up to 100 images a month.
 
 = Does it work with any theme? =
 
@@ -80,6 +85,10 @@ Yes. Each site gets its own free monthly allowance.
 
 == Changelog ==
 
+= 1.1.0 =
+* New: AI image alt text. A Generate alt text button in the media library and an Images missing alt text list on the AI Tools screen, up to 10 images per action.
+* Decorative images can be left with an empty alt text and are no longer listed as missing.
+
 = 1.0.2 =
 * Clearer allowance and upgrade messages in the editor and on the AI Tools screen, including when the monthly allowance resets.
 * Added a "See Pro plans" link on the Plugins screen.
@@ -88,6 +97,9 @@ Yes. Each site gets its own free monthly allowance.
 * First release: refresh, excerpt, SEO title, translation, and 10 free AI actions per site per month.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds AI image alt text for accessibility and image SEO.
 
 = 1.0.0 =
 Initial release.

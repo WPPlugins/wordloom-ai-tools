@@ -117,6 +117,15 @@ final class Wordloom_AI_Tools {
 	}
 
 	/**
+	 * Whether Wordloom AI Pro is installed with an active license.
+	 *
+	 * @return bool
+	 */
+	public function pro_active() {
+		return function_exists( 'wordloom_ai_pro_render_tools' ) && function_exists( 'wordloom_ai_pro_is_active' ) && wordloom_ai_pro_is_active();
+	}
+
+	/**
 	 * Load assets on the Wordloom AI screens only.
 	 *
 	 * @param string $hook Current admin page.
@@ -137,15 +146,28 @@ final class Wordloom_AI_Tools {
 			return;
 		}
 
+		// Pro brings its own tools script; only the shared alt text list is loaded from here.
+		if ( ! $this->pro_active() ) {
+			wp_enqueue_script(
+				'wordloom-ai-free-admin',
+				WORDLOOM_AI_TOOLS_URL . 'assets/ai-admin.js',
+				array( 'wp-api-fetch', 'wp-i18n' ),
+				WORDLOOM_AI_TOOLS_VERSION,
+				true
+			);
+
+			wp_localize_script( 'wordloom-ai-free-admin', 'wordloomAIFreeAdmin', $this->script_settings() );
+		}
+
 		wp_enqueue_script(
-			'wordloom-ai-free-admin',
-			WORDLOOM_AI_TOOLS_URL . 'assets/ai-admin.js',
-			array( 'wp-api-fetch', 'wp-i18n' ),
+			'wordloom-ai-free-alt-admin',
+			WORDLOOM_AI_TOOLS_URL . 'assets/ai-alt-admin.js',
+			array( 'wp-api-fetch' ),
 			WORDLOOM_AI_TOOLS_VERSION,
 			true
 		);
 
-		wp_localize_script( 'wordloom-ai-free-admin', 'wordloomAIFreeAdmin', $this->script_settings() );
+		wp_localize_script( 'wordloom-ai-free-alt-admin', 'wordloomAIFreeAlt', $this->script_settings() );
 	}
 
 	/**
@@ -168,11 +190,17 @@ final class Wordloom_AI_Tools {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
+
+		// With an active Wordloom AI Pro license, Pro renders the full tools screen here.
+		if ( $this->pro_active() ) {
+			wordloom_ai_pro_render_tools();
+			return;
+		}
 		?>
 		<div class="wrap wl-ai-wrap">
 			<h1><?php esc_html_e( 'Wordloom AI Tools', 'wordloom-ai-tools' ); ?></h1>
 
-			<p class="wl-lede"><?php esc_html_e( 'Refresh old posts, write excerpts and SEO copy, and translate articles — free, without a license key.', 'wordloom-ai-tools' ); ?></p>
+			<p class="wl-lede"><?php esc_html_e( 'Refresh old posts, write excerpts and SEO copy, translate articles and write image alt text — free, without a license key.', 'wordloom-ai-tools' ); ?></p>
 
 			<div class="wl-credits" id="wl-credits" aria-live="polite">
 				<span class="wl-credits-dot" aria-hidden="true"></span>
@@ -202,10 +230,12 @@ final class Wordloom_AI_Tools {
 				</tbody>
 			</table>
 
+			<?php Wordloom_AI_Tools_Alt::instance()->render_section(); ?>
+
 			<div class="wl-upgrade-card">
 				<div>
 					<strong><?php esc_html_e( 'Need more AI actions?', 'wordloom-ai-tools' ); ?></strong>
-					<p><?php esc_html_e( 'Pro gives your site 30, 80 or 200 actions a month, credit packs when the month runs out, new-article writing with AI images, bulk refresh and the full layout library. From $49/year.', 'wordloom-ai-tools' ); ?></p>
+					<p><?php esc_html_e( 'Pro gives your site 30, 80 or 200 actions a month, credit packs when the month runs out, new-article writing with AI images, bulk refresh, whole-library alt text and the full layout library. From $49/year.', 'wordloom-ai-tools' ); ?></p>
 				</div>
 				<a class="button button-primary" href="<?php echo esc_url( WORDLOOM_AI_TOOLS_UPGRADE_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'See Pro plans', 'wordloom-ai-tools' ); ?></a>
 			</div>
